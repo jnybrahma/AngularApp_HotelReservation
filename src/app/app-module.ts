@@ -5,6 +5,8 @@ import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { HomeModule } from './home/home-module';
 import { ReservationModule } from './reservation/reservation-module';
+import { provideHttpClient} from '@angular/common/http';
+
 
 
 @NgModule({
@@ -15,10 +17,12 @@ import { ReservationModule } from './reservation/reservation-module';
     BrowserModule,
     AppRoutingModule,
     HomeModule,
-    ReservationModule
+    ReservationModule,
+   
   ],
   providers: [
-    provideBrowserGlobalErrorListeners()
+    provideBrowserGlobalErrorListeners(),
+    provideHttpClient()
   ],
   bootstrap: [App]
 })
