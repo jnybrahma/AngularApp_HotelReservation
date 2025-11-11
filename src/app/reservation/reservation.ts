@@ -11,12 +11,7 @@ export class ReservationService {
   private reservations : Reservation[] = [];
 
   // constructor invoke to load the data from localstorage
-  constructor(){
-    
-    let savedReservations = localStorage.getItem("reservations");
-    this.reservations = savedReservations? JSON.parse(savedReservations) : [];
-
-  }
+ 
 
   // CRUD
 
@@ -35,7 +30,7 @@ export class ReservationService {
 
    reservation.id = Date.now().toString();
    this.reservations.push(reservation);
-   localStorage.setItem("reservations",JSON.stringify(this.reservations));
+   
 
    //console.log(this.reservations);
 
@@ -45,7 +40,7 @@ export class ReservationService {
 
    let index = this.reservations.findIndex(res => res.id === id);
    this.reservations.splice(index,1);
-   localStorage.setItem("reservations",JSON.stringify(this.reservations));
+   
 
   }
 
@@ -53,7 +48,7 @@ export class ReservationService {
   
    let index = this.reservations.findIndex(res => res.id === id);
    this.reservations[index]=updatedReservation;
-   localStorage.setItem("reservations",JSON.stringify(this.reservations));
+   
 
 
   }
