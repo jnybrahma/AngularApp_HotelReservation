@@ -1,0 +1,490 @@
+%------------------------------------ Master Angular Course ------------------------------------------------%
+
+%------------------------------------- Section 1: Day 1 : Building an Appointment app with components and data-binding ------------------------%
+
+
+https://github.com/JannickLeismann/angular-course-appointment-app
+
+https://stackblitz.com/
+
+
+https://nodejs.org/en
+
+https://code.visualstudio.com/
+
+In the meantime Angular has released version 17 with small change that may make it hard for you to follow the course if you choose version 17 over 16.
+
+What To Do:
+
+I HIGHLY recommend installing the Angular CLI 16 as shown in the next lecture.
+
+
+If you still want to install the lastet angular version you will HAVE to add an additional flag while project creation in order to follow the course: ng new my-app --no-standalone
+
+
+Again, please install Angular version 16 using npm i @angular/cli@16.1.6 --location=global as shown in the next lesson.
+
+
+C:\Udemy_Course\Master_Angular\projects>npm i @angular/cli@16.1.6 --location=global
+
+>> ng new my-app --no-standalone
+
+
+PS C:\Udemy_Course\Master_Angular\projects> ng new appointment-app --standalone=false
+
+PS C:\Udemy_Course\Master_Angular\projects> cd appointment-app
+
+C:\Udemy_Course\Master_Angular\projects\appointment-app>  
+
+C:\Udemy_Course\Master_Angular\projects\appointment-app> ng serve -o
+
+Would you like to share pseudonymous usage data about this project with the Angular Team
+at Google under Google's Privacy Policy at https://policies.google.com/privacy. For more
+details and how to change this setting, see https://angular.dev/cli/analytics.
+
+   No
+Global setting: enabled
+Local setting: disabled
+Effective status: disabled
+Browser bundles
+Initial chunk files  | Names            |  Raw size
+main.js              | main             |  48.58 kB |
+styles.css           | styles           |  95 bytes |
+
+                     | Initial total    |  48.67 kB
+
+
+Server bundles
+Initial chunk files  | Names            |  Raw size
+main.server.mjs      | main.server      |  49.84 kB |
+server.mjs           | server           |   1.81 kB |
+polyfills.server.mjs | polyfills.server | 243 bytes |
+
+Application bundle generation complete. [4.030 seconds] - 2025-11-10T03:59:17.744Z
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  ➜  Local:   http://localhost:4200/
+  ➜  press h + enter to show help
+ 
+
+## Create new Component
+
+PS C:\Udemy_Course\Master_Angular\projects\appointment-app> ng generate component appointment-list
+CREATE src/app/appointment-list/appointment-list.spec.ts (615 bytes)
+CREATE src/app/appointment-list/appointment-list.ts (236 bytes)
+CREATE src/app/appointment-list/appointment-list.css (0 bytes)
+CREATE src/app/appointment-list/appointment-list.html (32 bytes)
+PS C:\Udemy_Course\Master_Angular\projects\appointment-app>
+
+## Create new Interface
+
+
+PS C:\Udemy_Course\Master_Angular\projects\appointment-app> ng generate interface models/appointment
+PS C:\Udemy_Course\Master_Angular\projects\appointment-app> ng generate interface models/appointment
+CREATE src/app/models/appointment.ts (35 bytes)
+PS C:\Udemy_Course\Master_Angular\projects\appointment-app>
+
+## Update app-module.ts (FormsModule);
+
+import { FormsModule } from '@angular/forms';
+
+@NgModule({
+  declarations: [
+    App,
+    AppointmentList
+  ],
+  imports: [
+    BrowserModule,
+    FormsModule,
+    AppRoutingModule
+
+
+---------------------------------------
+
+PS C:\Udemy_Course\Master_Angular\projects\appointment-app> npm install uuid
+
+
+
+Note:- To use the Lifecycle Hooks in Angular :- import { OnInit } from '@angular/core';
+- update the component class with implements
+
+export class AppointmentList implements OnInit {
+
+	
+    ngOnInit(): void {
+    throw new Error('Method not implemented.');
+    
+  }
+	
+
+}
+
+## Adding Bootstrap
+
+PS C:\Udemy_Course\Master_Angular\projects\appointment-app> npm install bootstrap@5.3
+
+
+https://getbootstrap.com/docs/5.3/components/list-group/#basic-example
+
+## Angular Commands CLI
+
+Save this sheet for later and refer to it whenever you need a quick refresher:
+
+ng new projectName
+
+Creates a new Angular project with the specified project name.
+
+ng serve
+
+Builds the application and starts a web server to serve your application during development.
+
+
+ng serve --open
+
+or
+
+ng serve -o
+
+Same as ng serve, but also opens your default web browser to the application.
+
+ng generate component componentName
+
+or
+
+ng g c componentName
+
+Generates a new component with the specified name.
+
+
+ng generate service serviceName
+
+or
+
+ng g s serviceName
+
+Generates a new service with the specified name.
+
+
+ng build
+
+Builds your application for production, creating a dist/ folder with the output.
+
+
+----------------------------------------------------------------------
+
+
+git commit -m "first commit"
+git branch -M master
+git remote add origin https://github.com/jnybrahma/AngularApp_Appointment.git
+git push -u origin master
+
+  
+%------------------------------------- Section 2: Day 2:  Building an Hotel Reservatin App with Services, forms and Routing ------------------------%
+
+https://github.com/JannickLeismann/angular-course-hotel-reservation-app
+
+C:\Udemy_Course\Master_Angular\projects> ng new hotel-app --standalone=false
+
+C:\Udemy_Course\Master_Angular\projects\hotel-app> ng serve -o
+
+## Create module;
+
+C:\Udemy_Course\Master_Angular\projects\hotel-app>  ng generate module home
+
+PS C:\Udemy_Course\Master_Angular\projects\hotel-app> ng generate module reservation
+CREATE src/app/reservation/reservation-module.ts (209 bytes)
+
+PS C:\Udemy_Course\Master_Angular\projects\hotel-app> ng generate module home
+CREATE src/app/home/home-module.ts (202 bytes)
+
+## Create component attached to home module;
+
+PS C:\Udemy_Course\Master_Angular\projects\hotel-app> ng generate component home --module=home
+CREATE src/app/home/home.spec.ts (542 bytes)
+CREATE src/app/home/home.ts (195 bytes)
+CREATE src/app/home/home.css (0 bytes)
+CREATE src/app/home/home.html (20 bytes)
+UPDATE src/app/home/home-module.ts (246 bytes)
+
+## Component attached to reservation module;
+
+PS C:\Udemy_Course\Master_Angular\projects\hotel-app> ng generate component reservation-form --module=reservation
+
+PS C:\Udemy_Course\Master_Angular\projects\hotel-app> ng generate component reservation-list --module=reservation
+
+## Create service inside reservation folder;
+
+PS C:\Udemy_Course\Master_Angular\projects\hotel-app> ng generate service  reservation/reservation
+PS C:\Udemy_Course\Master_Angular\projects\hotel-app> ng generate service  reservation/reservation
+CREATE src/app/reservation/reservation.spec.ts (362 bytes)
+CREATE src/app/reservation/reservation.ts (124 bytes)
+
+## Create a reservation interface;
+
+PS C:\Udemy_Course\Master_Angular\projects\hotel-app> ng generate interface  models/reservation
+PS C:\Udemy_Course\Master_Angular\projects\hotel-app> ng generate interface  models/reservation
+CREATE src/app/models/reservation.ts (35 bytes)
+PS C:\Udemy_Course\Master_Angular\projects\hotel
+
+C:\Udemy_Course\Master_Angular\projects\hotel-app>ng serve -o
+Initial chunk files | Names         | Raw size
+main.js             | main          |  6.52 kB |
+polyfills.js        | polyfills     | 95 bytes |
+styles.css          | styles        | 95 bytes |
+
+                    | Initial total |  6.71 kB
+
+Application bundle generation complete. [3.426 seconds] - 2025-11-10T22:40:16.711Z
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  ➜  Local:   http://localhost:4200/
+  
+ 
+## Creating routes (Angular router):
+
+- added the components to route module;
+
+--------------- app-routing.module.ts------------
+
+import { Home } from './home/home';
+import { ReservationForm } from './reservation-form/reservation-form';
+import { ReservationList } from './reservation-list/reservation-list';
+
+
+const routes: Routes = [
+  {path :"", component: Home},
+  {path :"list", component: ReservationList},
+  {path :"new", component: ReservationForm}
+
+];
+
+--------------------------------------------
+http://localhost:4200/list
+http://localhost:4200/new
+
+## Build navigation menu in home component;
+
+- add {RouterModule}  froma "angular" to home.module.ts module file.
+
+import { RouterModule } from '@angular/router';
+
+@NgModule({
+  declarations: [
+    Home
+  ],
+  imports: [
+    CommonModule,
+    AppRoutingModule,
+    RouterModule
+]
+})
+export class HomeModule { }
+
+------------------------------------------------------
+
+## Add all module {HomeModule, ReservatinModule } to app.module.ts ;
+
+import { App } from './app';
+import { HomeModule } from './home/home-module';
+import { ReservationModule } from './reservation/reservation-module';
+
+
+@NgModule({
+  declarations: [
+    App
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    HomeModule,
+    ReservationModule
+  ],
+  providers: [
+    provideBrowserGlobalErrorListeners()
+  ],
+  bootstrap: [App]
+})
+export class AppModule { }
+
+
+--------------------------------------------------------------------------------
+
+## Add import { FormsModule, ReactiveFormsModule } from '@angular/forms'; inside reservation-module.ts 
+
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
+
+@NgModule({
+  declarations: [
+    ReservationForm,
+    ReservationList
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule
+  ]
+})
+export class ReservationModule { }
+
+-------------------------------------------------------------------------------------------
+
+## Add import { FormBuilder, FormGroup, Validator } from '@angular/forms'; inside reservation-form.ts 
+
+
+import { Component} from '@angular/core';
+import { FormBuilder, FormGroup, Validator } from '@angular/forms';
+
+@Component({
+  selector: 'app-reservation-form',
+  standalone: false,
+  templateUrl: './reservation-form.html',
+  styleUrl: './reservation-form.css',
+})
+export class ReservationForm {
+
+  reservationForm : FormGroup = new FormGroup({});
+  
+  onSbmit(){
+  
+  }
+
+}
+
+--------------------------------------------------------------------------------------
+
+## Add life cycle hooks in reservation-form.ts  and update to implements OnInit
+
+
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validator } from '@angular/forms';
+
+@Component({
+  selector: 'app-reservation-form',
+  standalone: false,
+  templateUrl: './reservation-form.html',
+  styleUrl: './reservation-form.css',
+})
+export class ReservationForm implements OnInit{
+
+   reservationForm : FormGroup = new FormGroup({});
+  
+   ngOnInit(): void {
+    
+  }
+
+  onSubmit(){
+    if (this.reservationForm.valid){
+      console.log("valid") 
+    }
+  }
+
+}
+
+----------------------------------------------------------------
+
+## Dependency injection in reservation-form.ts  and add constructor;
+
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validator, Validators } from '@angular/forms';
+
+@Component({
+  selector: 'app-reservation-form',
+  standalone: false,
+  templateUrl: './reservation-form.html',
+  styleUrl: './reservation-form.css',
+})
+export class ReservationForm implements OnInit{
+  
+
+ reservationForm : FormGroup = new FormGroup({});
+ 
+
+// dependency injection;
+ constructor(private formBuilder: FormBuilder){
+    
+ }
+
+  ngOnInit(): void {
+    this.reservationForm = this.formBuilder.group({
+      checkInDate:['',Validators.required],
+	  checkOutDate:['',Validators.required],
+      guestName:['',Validators.required],
+      guestEmail:['',[Validators.required, Validators.email]],
+      roomNumber:['',Validators.required],
+      
+    })
+    
+  }
+
+
+  onSubmit(){
+    if (this.reservationForm.valid){
+      console.log("valid") 
+    }
+  }
+
+}
+
+------------------------------------------------------------------------------
+
+## To add interafce to service reservation update reservation.ts  inside reservation service folder
+
+Note :- update the class name from Reservation to ReservationService in reservation.ts and update reservation.spec.ts.
+
+
+## Add dependency injection to reservation-form.ts 
+
+
+## Add dependency implement on reservation-list.ts OnInit
+
+
+
+## Install Bootstrap;
+
+PS C:\Udemy_Course\Master_Angular\projects\hotel-app> npm install bootstrap@5.3
+
+
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M master
+git remote add origin https://github.com/jnybrahma/AngularApp_HotelReservation.git
+git push -u origin master
+
+
+
+%------------------------------------- Section 3: Day 3: Reactive Programming with Observables, HTTP and Mocks API ------------------------%
+
+## ASynchronous Development;
+
+## Modern Web Architecture;
+
+
+
+
+
+
+%------------------------------------- Section 4: Day 4: Building an Appointment app with components and data-binding ------------------------%
+
+
+
+
+
+%------------------------------------- Section 5: Day 5: NgRx - Building Reactive web application with Angular ------------------------%
+
+
+
+
+
+%------------------------------------- Section 6: Day 6: Unit Testing Angular application with Karma and Jasmine ------------------------%
+
+
+
+%------------------------------------- Section 7: Angular Signals -----------------------%
+
+
+
+%------------------------------------- Section 8:Additional Angular Exercise  ------------------------%
